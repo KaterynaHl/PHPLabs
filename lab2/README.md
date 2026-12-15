@@ -37,5 +37,35 @@ php -S localhost:8000
    ```
 4. localStorage: обрати категорію у фільтрі, перезавантажити сторінку (F5) → фільтр і список відновлено. Ключ `adsCategoryFilter` видно в DevTools → Application → Local Storage.
 
+## Скріншоти
+
+**Рис. 1-2. Успішна публікація оголошення**
+
+<img width="1919" height="936" alt="image" src="https://github.com/user-attachments/assets/7866263b-02b7-471a-81b9-9586170af924" />
+<br><br>
+<img width="1919" height="752" alt="image" src="https://github.com/user-attachments/assets/9ea5b8d5-6e25-405a-87a1-0091afb3b952" />
+
+<br><br>
+
+**Рис. 3-4. Повторне відображення форми з повідомленнями про помилки**
+
+<img width="1919" height="935" alt="image" src="https://github.com/user-attachments/assets/39d625e2-5f36-47ba-9a29-c375bb053e46" />
+<br><br>
+<img width="1919" height="934" alt="image" src="https://github.com/user-attachments/assets/9450facc-b926-401d-8891-c0d29bbab37b" />
+
+<br><br>
+
+**Рис. 5. Серверна валідація: запит через curl в обхід HTML-форми та клієнтських перевірок**
+
+<img width="1781" height="192" alt="image" src="https://github.com/user-attachments/assets/fe43b2ec-d804-4b00-bbaa-26b3838c53cc" />
+
+<br><br>
+
+**Рис. 6. Збереження обраної категорії фільтра в localStorage (ключ `adsCategoryFilter`) і відфільтрований список**
+
+<img width="1919" height="932" alt="image" src="https://github.com/user-attachments/assets/314a6da4-c0c0-4bf5-a863-c49dc250bd8d" />
+
+<br><br>
+
 ## Висновки
 Під час роботи я навчилась приймати дані форми через `$_POST` і перевіряти їх на сервері: обовʼязковість, тип, діапазон і формат через `preg_match`. Форма з помилками показується повторно, а введені дані виводяться через `htmlspecialchars()`. Клієнтська перевірка (HTML5 і JavaScript) зручна для користувача, але її можна обійти, тому серверна валідація обовʼязкова. За допомогою localStorage вибір фільтра зберігається між перезавантаженнями сторінки без звернення до сервера.
