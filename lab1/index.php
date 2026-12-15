@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
@@ -38,7 +40,12 @@ $ads = [
 
 function formatAd(array $ad): string
 {
-    return $ad['title'];
+    return sprintf(
+        '%s — %s, %s грн',
+        $ad['title'],
+        $ad['category'],
+        number_format($ad['price'], 0, ',', ' ')
+    );
 }
 
 $totalPrice = 0;
@@ -82,8 +89,6 @@ $averagePrice = $totalPrice / count($ads);
             <thead>
                 <tr>
                     <th>Оголошення</th>
-                    <th>Категорія</th>
-                    <th>Ціна</th>
                     <th>Статус</th>
                 </tr>
             </thead>
@@ -104,14 +109,6 @@ $averagePrice = $totalPrice / count($ads);
 
                         <td>
                             <?= htmlspecialchars(formatAd($ad)) ?>
-                        </td>
-
-                        <td>
-                            <?= htmlspecialchars($ad['category']) ?>
-                        </td>
-
-                        <td>
-                            <?= $ad['price'] ?> грн
                         </td>
 
                         <td>
