@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Дошка оголошень — AJAX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Дошка оголошень</h1>
+
+        <section class="card">
+
+            <div class="list-header">
+                <h2>Оголошення</h2>
+
+                <div class="search">
+                    <label for="search">Пошук за категорією:</label>
+                    <input
+                        type="search"
+                        id="search"
+                        list="category-list"
+                        placeholder="Наприклад, книги"
+                        maxlength="50"
+                        autocomplete="off"
+                    >
+                    <datalist id="category-list">
+                        <option value="Побутова техніка"></option>
+                        <option value="Книги"></option>
+                        <option value="Меблі"></option>
+                        <option value="Для дому"></option>
+                        <option value="Електроніка"></option>
+                    </datalist>
+                </div>
+            </div>
+
+            <div id="results" aria-live="polite">
+                <p class="status">Завантаження оголошень…</p>
+            </div>
+
+            <p class="hint" id="results-count"></p>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Нове оголошення</h2>
+
+            <div id="form-status" aria-live="polite"></div>
+
+            <form id="add-form" novalidate>
+
+                <div class="field">
+                    <label for="title">Назва оголошення</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        required
+                        minlength="3"
+                        maxlength="100"
+                        placeholder="Наприклад, Продам велосипед"
+                    >
+                    <p class="field-error" id="title-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="price">Ціна, грн</label>
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        required
+                        min="0"
+                        step="0.01"
+                        placeholder="0"
+                    >
+                    <p class="field-error" id="price-error"></p>
+                </div>
+
+                <div class="field">
+                    <label for="category">Категорія</label>
+                    <select id="category" name="category" required>
+                        <option value="" selected disabled>Оберіть категорію</option>
+                        <option value="Побутова техніка">Побутова техніка</option>
+                        <option value="Книги">Книги</option>
+                        <option value="Меблі">Меблі</option>
+                        <option value="Для дому">Для дому</option>
+                        <option value="Електроніка">Електроніка</option>
+                    </select>
+                    <p class="field-error" id="category-error"></p>
+                </div>
+
+                <button type="submit" id="submit-button">Опублікувати</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
