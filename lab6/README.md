@@ -1,0 +1,72 @@
+# Практична робота №6: Розробка власного прикладного програмного інтерфейсу (API)
+
+**Варіант 16:** Дошка оголошень.
+
+## Завдання варіанта
+- **Ресурс:** `resource=listings` (`id, title, price, category`).
+- **GET:** без `id` — список; з `id` — один запис або `404`.
+- **POST:** без `action` — створення (обовʼязкові поля перевіряються, `400` при відсутності); з `action=stats` — найдешевше оголошення в указаній категорії.
+
+Повний контракт API з прикладами запитів і відповідей описано у файлі [API.md](API.md).
+
+## Структура
+```
+lab6/
+├── classes/
+│   └── ListingRepository.php
+├── lib/
+│   ├── functions.php
+│   └── handlers.php
+├── requests/
+│   ├── create.json
+│   ├── create-missing.json
+│   ├── create-invalid.json
+│   ├── broken.json
+│   ├── stats.json
+│   ├── stats-empty.json
+│   └── stats-missing.json
+├── api.php
+├── db.php
+├── API.md
+└── README.md
+```
+
+- `api.php` — єдина точка входу: `header('Content-Type: application/json')` на початку, читання `REQUEST_METHOD`, `resource`, `id`, `action`, маршрутизація через `match (true)`, коди `404`/`405`/`400`/`500`.
+- `lib/handlers.php` — обробники маршрутів: `listListings()`, `getListing()`, `createListing()`, `listingStats()`.
+- `lib/functions.php` — узгоджений формат відповіді (`sendSuccess()`, `sendError()`), читання тіла запиту (JSON через `php://input` або `$_POST`), перевірка обовʼязкових полів.
+- `classes/ListingRepository.php` — підготовлені SQL-запити: `findAll()`, `findById()`, `addListing()`, `cheapestInCategory()`, `countInCategory()`.
+- `db.php` — підключення до бази `practicum4` з ПР №4.
+- `requests/` — JSON-тіла запитів для ручної перевірки через `curl`.
+
+## Запуск
+1. У XAMPP Control Panel запустити **MySQL**.
+2. Відновити початкові дані бази з ПР №4:
+   ```bash
+   C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 -e "source ../lab4/schema.sql"
+   ```
+3. Запустити сервер у папці `lab6`:
+   ```bash
+   cd lab6
+   php -S localhost:8000
+   ```
+
+## Перевірка
+У Windows замість `curl` використовується `curl.exe`, тому що в PowerShell `curl` — це інша команда. Для коректного відображення кирилиці в консолі спершу виконати `chcp 65001`.
+
+| № | Запит | Очікуваний код |
+|---|---|---|
+| 1 | `curl.exe -i "http://localhost:8000/api.php?resource=listings"` | `200` |
+| 2 | `curl.exe -i "http://localhost:8000/api.php?resource=listings&id=2"` | `200` |
+| 3 | `curl.exe -i "http://localhost:8000/api.php?resource=listings&id=999"` | `404` |
+| 4 | `curl.exe -i "http://localhost:8000/api.php?resource=books"` | `404` |
+| 5 | `curl.exe -i -X POST -H "Content-Type: application/json" --data-binary "@requests/create.json" "http://localhost:8000/api.php?resource=listings"` | `201` |
+| 6 | `curl.exe -i -X POST -H "Content-Type: application/json" --data-binary "@requests/create-missing.json" "http://localhost:8000/api.php?resource=listings"` | `400` |
+| 7 | `curl.exe -i -X POST -H "Content-Type: application/json" --data-binary "@requests/create-invalid.json" "http://localhost:8000/api.php?resource=listings"` | `400` |
+| 8 | `curl.exe -i -X POST -H "Content-Type: application/json" --data-binary "@requests/stats.json" "http://localhost:8000/api.php?resource=listings&action=stats"` | `200` |
+| 9 | `curl.exe -i -X POST -H "Content-Type: application/json" --data-binary "@requests/stats-empty.json" "http://localhost:8000/api.php?resource=listings&action=stats"` | `404` |
+| 10 | `curl.exe -i -X POST -H "Content-Type: application/json" --data-binary "@requests/stats-missing.json" "http://localhost:8000/api.php?resource=listings&action=stats"` | `400` |
+| 11 | `curl.exe -i -X DELETE "http://localhost:8000/api.php?resource=listings&id=1"` | `405` |
+| 12 | `curl.exe -i -X POST -H "Content-Type: application/json" --data-binary "@requests/broken.json" "http://localhost:8000/api.php?resource=listings"` | `400` |
+
+## Висновки
+Під час роботи я спроєктувала і реалізувала API для дошки оголошень без фреймворків. Усі запити проходять через єдину точку входу `api.php`, яка обирає обробник за комбінацією HTTP-методу і параметрів `resource`, `id` та `action`. Кожна відповідь має однакову структуру (`success` + `data` або `error`), тому клієнт завжди знає, де шукати результат і опис помилки. Коди статусу відповідають ситуації: `200` для читання, `201` для створення, `400` для некоректних даних із переліком полів, `404` для неіснуючого ресурсу чи запису, `405` для непідтримуваного методу із заголовком `Allow`. Контракт задокументовано в `API.md`, тому API може використовувати будь-який клієнт, а не лише власний фронтенд.
